@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Библиотека</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='6' width='6' height='20' fill='%2324506B'/%3E%3Crect x='12' y='3' width='6' height='23' fill='%238E2C3A'/%3E%3Crect x='20' y='8' width='6' height='18' fill='%23B58A2A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Экран входа -->
+  <main id="login" class="login" hidden>
+    <div class="login-panel">
+      <div class="shelf" aria-hidden="true">
+        <span style="height:62px;background:#24506B"></span>
+        <span style="height:78px;background:#8E2C3A"></span>
+        <span style="height:54px;background:#B58A2A"></span>
+        <span style="height:84px;background:#2F6B4F"></span>
+        <span style="height:66px;background:#5B4B8A"></span>
+        <span style="height:74px;background:#7A5C3E"></span>
+        <span style="height:58px;background:#24506B"></span>
+        <span style="height:80px;background:#8E2C3A"></span>
+      </div>
+      <h1>Вход в библиотеку</h1>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" placeholder="admin@library.com">
+        </div>
+        <div class="field">
+          <label for="login-password">Пароль</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password">
+        </div>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-wide">Войти</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Основное приложение -->
+  <div id="app" class="app" hidden>
+    <aside class="rail">
+      <div class="brand">Библиотека</div>
+      <nav id="nav" class="nav" aria-label="Разделы">
+        <a href="#books" data-section="books">Книги</a>
+        <a href="#authors" data-section="authors">Авторы</a>
+        <a href="#categories" data-section="categories">Категории</a>
+        <a href="#loans" data-section="loans">Выдачи</a>
+        <a href="#users" data-section="users">Читатели</a>
+      </nav>
+      <div class="rail-user">
+        <span id="user-email" class="rail-email"></span>
+        <button id="logout" class="rail-logout" type="button">Выйти</button>
+      </div>
+    </aside>
+    <main id="view" class="view"></main>
+  </div>
+
+  <dialog id="dialog"></dialog>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

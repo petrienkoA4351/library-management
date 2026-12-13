@@ -40,6 +40,9 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(authz -> authz
+                        // Страница фронтенда и её файлы доступны без входа
+                        .requestMatchers("/", "/index.html", "/css/**", "/js/**",
+                                "/favicon.ico").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/**").hasRole("USER")
